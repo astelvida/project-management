@@ -1,0 +1,74 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+.header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header h3 {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header h3::before {
+  content: '✎';
+  color: var(--accent-muted);
+  font-size: 0.8em;
+  font-style: normal;
+}
+
+.textarea {
+  flex: 1;
+  padding: 20px;
+  background: transparent;
+  border: none;
+  resize: none;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+
+  /* Ruled paper effect */
+  background-image: repeating-linear-gradient(
+    transparent 0px,
+    transparent 27px,
+    var(--border-subtle) 27px,
+    var(--border-subtle) 28px
+  );
+  background-position: 0 -8px;
+}
+
+.textarea:focus {
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
+
+.textarea::placeholder {
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+/* Subtle glow effect when focused */
+.container:focus-within::after {
+  content: '';
+  position: absolute;
+  top: 50px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(212, 162, 76, 0.02) 0%, transparent 70%);
+  pointer-events: none;
+  animation: fadeIn 0.3s ease;
+}

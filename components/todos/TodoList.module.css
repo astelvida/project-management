@@ -1,0 +1,254 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header h3 {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header h3::before {
+  content: '○';
+  color: var(--accent-muted);
+  font-size: 0.7em;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  background: var(--bg-deep);
+  padding: 2px 8px;
+  letter-spacing: 0.05em;
+}
+
+.form {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--bg-deep);
+  font-size: 0.85rem;
+}
+
+.formRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.priorityGroup {
+  display: flex;
+  gap: 4px;
+}
+
+.priorityBtn {
+  width: 28px;
+  height: 26px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: all 0.15s ease;
+}
+
+.priorityBtn:hover {
+  border-color: var(--border-default);
+  color: var(--text-secondary);
+}
+
+.priorityBtn.active {
+  border-color: var(--priority-color, var(--border-default));
+  background: color-mix(in srgb, var(--priority-color, var(--bg-elevated)) 15%, var(--bg-deep));
+  color: var(--text-primary);
+}
+
+.priorityDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--priority-color);
+}
+
+.addBtn {
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--accent);
+  color: var(--bg-deep);
+}
+
+.addBtn:hover:not(:disabled) {
+  background: var(--accent-glow);
+}
+
+.addBtn:disabled {
+  opacity: 0.4;
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.item {
+  padding: 0;
+  display: flex;
+  position: relative;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 0.15s ease;
+  animation: fadeIn 0.2s ease backwards;
+}
+
+.item:hover {
+  background: rgba(212, 162, 76, 0.02);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.priorityBar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--priority-color);
+}
+
+.itemContent {
+  flex: 1;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.title {
+  flex: 1;
+  font-size: 0.85rem;
+  word-break: break-word;
+  color: var(--text-primary);
+  cursor: text;
+}
+
+.editRow {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.editInput {
+  width: 100%;
+  padding: 8px 10px;
+  background: var(--bg-deep);
+  font-size: 0.85rem;
+  border: 1px solid var(--accent);
+}
+
+.editPriority {
+  display: flex;
+  gap: 4px;
+}
+
+.editActions {
+  display: flex;
+  gap: 8px;
+}
+
+.saveBtn {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--accent);
+  color: var(--bg-deep);
+}
+
+.saveBtn:hover {
+  background: var(--accent-glow);
+}
+
+.cancelBtn {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.cancelBtn:hover {
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  flex-shrink: 0;
+}
+
+.item:hover .actions {
+  opacity: 1;
+}
+
+.startBtn,
+.editBtn,
+.deleteBtn {
+  padding: 6px;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+
+.startBtn:hover {
+  color: var(--success);
+}
+
+.editBtn:hover {
+  color: var(--accent);
+}
+
+.deleteBtn:hover {
+  color: var(--danger);
+}
